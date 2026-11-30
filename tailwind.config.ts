@@ -23,7 +23,7 @@ const config: Config = {
           900: "#07131E",
         },
         ivory: {
-          DEFAULT: "#F4F2EE",
+          DEFAULT: "#F8FAFC",
           50: "#FDFCFA",
           100: "#F8F6F2",
           200: "#F4F2EE",
@@ -36,6 +36,10 @@ const config: Config = {
           500: "#C8A27A",
           600: "#B08A62",
         },
+        "blue-deep": "#1e3a5f",
+        "blue-mid": "#3b6ba5",
+        "blue-soft": "#5b8fd4",
+        "blue-pale": "#e8f0fa",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
