@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
-import { getProductImage } from "@/data/catalogue";
+import ProductSvg from "@/components/ProductSvg";
 
 const WA_NUMBER = "918637213741";
 
@@ -85,14 +84,8 @@ export default function ProductOrderSheet({
 
         <div className="px-5 pb-8 pt-4">
           <div className="flex gap-4">
-            <div className="product-img-wrap relative h-24 w-24 shrink-0">
-              <Image
-                src={getProductImage(product)}
-                alt={product}
-                fill
-                sizes="96px"
-                className="object-cover"
-              />
+            <div className="product-img-wrap h-24 w-24 shrink-0">
+              <ProductSvg name={product} className="h-full w-full" />
             </div>
             <div className="min-w-0">
               <h2 className="font-display text-lg font-bold text-[var(--navy)]">
@@ -177,7 +170,6 @@ export default function ProductOrderSheet({
               onClick={openWhatsApp}
               className="neu-btn-fill flex w-full items-center justify-center gap-2 py-3.5 text-sm font-semibold"
             >
-              <span aria-hidden>▶</span>
               Order on WhatsApp
             </button>
             <p className="text-center text-[11px] leading-relaxed text-[var(--muted)]">
