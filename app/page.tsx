@@ -19,7 +19,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
           <Link href="/" className="flex items-center gap-3">
             <Image
-              src="/logo-an.png"
+              src="/logo-an.svg"
               alt="Constant AN Co."
               width={48}
               height={32}
@@ -299,7 +299,7 @@ export default function HomePage() {
               <div>
                 <div className="flex items-center gap-3">
                   <Image
-                    src="/logo-an.png"
+                    src="/logo-an.svg"
                     alt="Constant AN Co."
                     width={40}
                     height={28}
