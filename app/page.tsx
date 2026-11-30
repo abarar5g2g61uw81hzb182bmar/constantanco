@@ -5,49 +5,9 @@ import Footer from "@/components/Footer";
 import QuoteForm from "@/components/QuoteForm";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-
-const products = [
-  {
-    title: "Product Labels",
-    cat: "Labels",
-    img: "https://images.unsplash.com/photo-1556767576-5ec41e3239ea?auto=format&fit=crop&w=600&q=80",
-    alt: "Assorted product bottles with labels",
-  },
-  {
-    title: "Die-Cut Stickers",
-    cat: "Stickers",
-    img: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&w=600&q=80",
-    alt: "Colourful die-cut stickers on a surface",
-  },
-  {
-    title: "Vinyl Stickers",
-    cat: "Stickers",
-    img: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80",
-    alt: "Vinyl sticker design mockups",
-  },
-  {
-    title: "Barcode Labels",
-    cat: "Barcode",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80",
-    alt: "Warehouse packages with barcode labels",
-  },
-  {
-    title: "QR Code Labels",
-    cat: "Barcode",
-    img: "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=600&q=80",
-    alt: "QR code on packaging",
-  },
-  {
-    title: "Bottle & Jar Labels",
-    cat: "Labels",
-    img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8018?auto=format&fit=crop&w=600&q=80",
-    alt: "Glass jars with custom labels",
-  },
-];
-
-const filters = ["All", "Stickers", "Labels", "Barcode"];
+import { catalogue, totalProductCount } from "@/data/catalogue";
 
 const steps = [
   {
@@ -73,9 +33,16 @@ const steps = [
 ];
 
 export default function HomePage() {
-  const [filter, setFilter] = useState("All");
-  const filtered =
-    filter === "All" ? products : products.filter((p) => p.cat === filter);
+  const [activeId, setActiveId] = useState(catalogue[0].id);
+  const [query, setQuery] = useState("");
+
+  const active = catalogue.find((c) => c.id === activeId) ?? catalogue[0];
+
+  const visibleProducts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return active.products;
+    return active.products.filter((p) => p.toLowerCase().includes(q));
+  }, [active, query]);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
@@ -87,7 +54,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-5xl">
             <div className="neu px-6 py-10 text-center sm:px-12 sm:py-14">
               <p className="rise text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
-                Stickers · Labels · Packaging
+                Stickers · Labels · Packaging · Print
               </p>
               <h1 className="rise d1 mt-4 font-display text-[1.85rem] font-bold leading-[1.15] text-[var(--navy)] sm:text-4xl lg:text-[2.85rem]">
                 Build & grow with
@@ -95,8 +62,8 @@ export default function HomePage() {
                 scalable print solutions
               </h1>
               <p className="rise d2 mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-[var(--muted)] sm:text-[15px]">
-                Custom stickers, labels and packaging for businesses across
-                India — made to your artwork and material.
+                {totalProductCount}+ custom print products across {catalogue.length}{" "}
+                categories — made to your artwork, for businesses across India.
               </p>
               <div className="rise d3 mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
@@ -109,7 +76,7 @@ export default function HomePage() {
                   href="#products"
                   className="neu-btn px-6 py-3 text-sm font-semibold text-[var(--navy)]"
                 >
-                  Products
+                  Browse catalogue
                 </Link>
               </div>
 
@@ -119,7 +86,10 @@ export default function HomePage() {
                   { t: "Terms", d: "50% after approval" },
                   { t: "Focus", d: "B2B · bulk runs" },
                 ].map((x) => (
-                  <div key={x.t} className="neu-sm px-4 py-3 text-left sm:text-center">
+                  <div
+                    key={x.t}
+                    className="neu-sm px-4 py-3 text-left sm:text-center"
+                  >
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
                       {x.t}
                     </p>
@@ -136,7 +106,7 @@ export default function HomePage() {
         {/* PRODUCTS */}
         <section id="products" className="px-5 py-12 sm:px-8 sm:py-16">
           <div className="mx-auto max-w-5xl">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
                   Catalogue
@@ -145,44 +115,135 @@ export default function HomePage() {
                   Products
                 </h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">
-                  Stickers & labels made to your spec
+                  {catalogue.length} categories · {totalProductCount} products · quote
+                  for pricing
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {filters.map((f) => (
+            </div>
+
+            {/* Category chips */}
+            <div className="mt-6 -mx-1 overflow-x-auto pb-2 scrollbar-none">
+              <div className="flex min-w-max gap-2 px-1">
+                {catalogue.map((c) => (
                   <button
-                    key={f}
+                    key={c.id}
                     type="button"
-                    onClick={() => setFilter(f)}
+                    onClick={() => {
+                      setActiveId(c.id);
+                      setQuery("");
+                    }}
                     className={cn(
-                      "chip",
-                      filter === f ? "chip-active" : "chip-idle"
+                      "chip whitespace-nowrap",
+                      activeId === c.id ? "chip-active" : "chip-idle"
                     )}
                   >
-                    {f}
+                    {c.name.split(" &")[0].split(",")[0]}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-5">
-              {filtered.map((p) => (
-                <article key={p.title} className="neu-sm p-3 sm:p-4">
-                  <div className="product-img-wrap relative">
-                    <Image
-                      src={p.img}
-                      alt={p.alt}
-                      fill
-                      sizes="(max-width:640px) 45vw, 200px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <h3 className="mt-3 font-display text-sm font-semibold text-[var(--navy)]">
-                    {p.title}
+            {/* Active category panel */}
+            <div className="neu mt-5 overflow-hidden">
+              <div className="flex flex-col gap-4 border-b border-white/40 p-4 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
+                <div className="product-img-wrap relative h-24 w-24 shrink-0 sm:h-28 sm:w-28">
+                  <Image
+                    src={active.image}
+                    alt={active.name}
+                    fill
+                    sizes="112px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-lg font-bold text-[var(--navy)] sm:text-xl">
+                    {active.name}
                   </h3>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">{p.cat}</p>
-                </article>
-              ))}
+                  <p className="mt-0.5 text-sm text-[var(--muted)]">
+                    {active.products.length} products in this category
+                  </p>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search in this category…"
+                    className="input-neu mt-3 max-w-sm"
+                  />
+                </div>
+              </div>
+
+              <ul className="grid grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleProducts.map((name) => (
+                  <li
+                    key={name}
+                    className="flex items-center gap-3 border-b border-white/30 px-4 py-3 last:border-b-0 sm:border-r sm:odd:border-r lg:[&:nth-child(3n)]:border-r-0"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg)] text-[10px] font-bold text-[var(--accent)] shadow-[inset_2px_2px_4px_var(--shadow-dark),inset_-2px_-2px_4px_var(--shadow-light)]">
+                      {name.slice(0, 1)}
+                    </span>
+                    <span className="text-sm font-medium text-[var(--navy)]">
+                      {name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              {visibleProducts.length === 0 && (
+                <p className="px-5 py-8 text-center text-sm text-[var(--muted)]">
+                  No products match “{query}” in this category.
+                </p>
+              )}
+
+              <div className="border-t border-white/40 px-5 py-4 text-center">
+                <Link
+                  href="#quote"
+                  className="neu-btn-fill inline-flex px-5 py-2.5 text-sm font-semibold"
+                >
+                  Request quote for this category
+                </Link>
+              </div>
+            </div>
+
+            {/* All categories overview */}
+            <div className="mt-10">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
+                All categories
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {catalogue.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveId(c.id);
+                      setQuery("");
+                      document
+                        .getElementById("products")
+                        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                    className={cn(
+                      "neu-sm p-3 text-left transition",
+                      activeId === c.id && "ring-2 ring-[var(--accent)]/40"
+                    )}
+                  >
+                    <div className="product-img-wrap relative mb-2 h-20 w-full">
+                      <Image
+                        src={c.image}
+                        alt=""
+                        fill
+                        sizes="160px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <p className="font-display text-xs font-semibold leading-snug text-[var(--navy)] sm:text-sm">
+                      {c.name}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[var(--muted)]">
+                      {c.products.length} items
+                    </p>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -230,8 +291,8 @@ export default function HomePage() {
                 Request a quote
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-                Tell us the job. We reply with a clear quotation — every run is
-                specced to your artwork.
+                Tell us the product and quantity. Pricing depends on material,
+                size and delivery location.
               </p>
               <div className="mt-6 space-y-3 text-sm">
                 <p>
