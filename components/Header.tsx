@@ -18,7 +18,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -28,65 +28,70 @@ export default function Header() {
       <div className="mx-auto max-w-6xl">
         <div
           className={cn(
-            "flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-5",
-            scrolled || open ? "glass-strong" : "glass"
+            "flex items-center justify-between rounded-full px-3.5 py-2 transition-all duration-300 sm:px-5",
+            scrolled || open
+              ? "glass-pill"
+              : "bg-white/95 shadow-[0_6px_24px_rgba(15,39,68,0.12)]"
           )}
         >
           <Link
             href="/"
-            className="flex items-center gap-2.5"
+            className="flex items-center gap-2"
             onClick={() => setOpen(false)}
           >
             <Image
               src={LOGO}
               alt="Constant AN Co."
-              width={140}
-              height={44}
-              className="h-8 w-auto object-contain"
+              width={120}
+              height={40}
+              className="h-7 w-auto object-contain sm:h-8"
               priority
             />
-            <span className="hidden font-display text-[13px] font-semibold tracking-tight text-[var(--navy)] sm:inline">
+            <span className="font-display text-[13px] font-semibold tracking-tight text-[#0b1c2c] sm:text-sm">
               Constant AN Co.
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 text-[13px] font-medium text-[var(--navy)]/70 md:flex">
+          <nav className="hidden items-center gap-1 text-[13px] font-medium text-[#0b1c2c]/70 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-1.5 transition hover:bg-[var(--blue-pale)] hover:text-[var(--navy)]"
+                className="rounded-full px-3.5 py-1.5 transition hover:bg-[#eef3fa] hover:text-[#0b1c2c]"
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="#quote" className="btn-primary ml-2 !px-4 !py-2 text-[13px]">
-              Request quote
+            <Link
+              href="#quote"
+              className="ml-2 rounded-full bg-[#0b1c2c] px-4 py-2 text-[13px] font-semibold text-white"
+            >
+              Get a Quote
             </Link>
           </nav>
 
           <button
             type="button"
             aria-label="Menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--navy)]/5 text-[var(--navy)] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#0b1c2c]/90 text-white md:hidden"
             onClick={() => setOpen((v) => !v)}
           >
             <div className="flex flex-col gap-1.5">
               <span
                 className={cn(
-                  "h-0.5 w-4 origin-center bg-[var(--navy)] transition",
+                  "h-0.5 w-3.5 origin-center bg-white transition",
                   open && "translate-y-[3.5px] rotate-45"
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-4 bg-[var(--navy)] transition",
+                  "h-0.5 w-3.5 bg-white transition",
                   open && "opacity-0"
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-4 origin-center bg-[var(--navy)] transition",
+                  "h-0.5 w-3.5 origin-center bg-white transition",
                   open && "-translate-y-[3.5px] -rotate-45"
                 )}
               />
@@ -95,13 +100,13 @@ export default function Header() {
         </div>
 
         {open && (
-          <div className="glass-strong mt-2 rounded-2xl p-3 md:hidden">
+          <div className="glass-pill mt-2 rounded-2xl p-3 md:hidden">
             <nav className="flex flex-col gap-0.5">
               {nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--navy)]"
+                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-[#0b1c2c]"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -109,10 +114,10 @@ export default function Header() {
               ))}
               <Link
                 href="#quote"
-                className="btn-primary mt-2 text-center text-sm"
+                className="mt-2 rounded-full bg-[#0b1c2c] px-4 py-2.5 text-center text-sm font-semibold text-white"
                 onClick={() => setOpen(false)}
               >
-                Request quote
+                Get a Quote
               </Link>
             </nav>
           </div>
