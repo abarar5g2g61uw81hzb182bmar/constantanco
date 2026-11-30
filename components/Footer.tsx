@@ -13,9 +13,9 @@ export default function Footer() {
                 <Image
                   src={LOGO}
                   alt="Constant AN Co."
-                  width={36}
-                  height={36}
-                  className="h-8 w-8 rounded-full object-cover ring-2 ring-white/20"
+                  width={120}
+                  height={40}
+                  className="h-8 w-auto object-contain brightness-0 invert"
                 />
                 <span className="font-display text-base font-semibold">
                   Constant AN Co.
