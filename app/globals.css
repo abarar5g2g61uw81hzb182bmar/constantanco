@@ -4,11 +4,15 @@
 
 :root {
   --navy: #0B1C2C;
-  --navy-deep: #07131E;
-  --ivory: #F4F2EE;
-  --ivory-soft: #F8F6F2;
+  --navy-soft: #1a2f42;
+  --ivory: #F7F5F2;
+  --ivory-card: #FFFFFF;
   --brass: #C8A27A;
-  --brass-muted: #B08A62;
+  --brass-soft: #d4b48e;
+  --shadow-light: #ffffff;
+  --shadow-dark: #d1cdc6;
+  --text: #1a2430;
+  --text-muted: #5c6773;
 }
 
 html {
@@ -17,39 +21,132 @@ html {
 
 body {
   background-color: var(--ivory);
-  color: var(--navy);
+  color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection */
 ::selection {
-  background-color: rgba(200, 162, 122, 0.25);
+  background-color: rgba(200, 162, 122, 0.28);
   color: var(--navy);
 }
 
-/* Lightweight focus styles */
 :focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 2px;
 }
 
-/* Utility for display type */
 .font-display {
   font-family: var(--font-display), system-ui, sans-serif;
 }
 
-/* Subtle grain for industrial feel (very light, performance friendly) */
-.bg-grain {
-  position: relative;
+/* ========== NEUMORPHISM ========== */
+.neu {
+  background: var(--ivory);
+  border-radius: 1.25rem;
+  box-shadow:
+    8px 8px 20px var(--shadow-dark),
+    -8px -8px 20px var(--shadow-light);
 }
+
+.neu-sm {
+  background: var(--ivory);
+  border-radius: 1rem;
+  box-shadow:
+    5px 5px 12px var(--shadow-dark),
+    -5px -5px 12px var(--shadow-light);
+}
+
+.neu-inset {
+  background: var(--ivory);
+  border-radius: 1rem;
+  box-shadow:
+    inset 4px 4px 10px var(--shadow-dark),
+    inset -4px -4px 10px var(--shadow-light);
+}
+
+.neu-btn {
+  background: var(--ivory);
+  border-radius: 9999px;
+  box-shadow:
+    5px 5px 12px var(--shadow-dark),
+    -5px -5px 12px var(--shadow-light);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+.neu-btn:hover {
+  box-shadow:
+    3px 3px 8px var(--shadow-dark),
+    -3px -3px 8px var(--shadow-light);
+}
+.neu-btn:active {
+  box-shadow:
+    inset 3px 3px 8px var(--shadow-dark),
+    inset -3px -3px 8px var(--shadow-light);
+}
+
+.neu-btn-dark {
+  background: linear-gradient(145deg, #122536, #0B1C2C);
+  color: #f4f2ee;
+  border-radius: 9999px;
+  box-shadow:
+    5px 5px 14px rgba(11, 28, 44, 0.35),
+    -3px -3px 10px rgba(255, 255, 255, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.neu-btn-dark:hover {
+  box-shadow:
+    3px 3px 10px rgba(11, 28, 44, 0.3),
+    -2px -2px 8px rgba(255, 255, 255, 0.1);
+}
+
+/* ========== GLASSMORPHISM ========== */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 8px 32px rgba(11, 28, 44, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 10px 40px rgba(11, 28, 44, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-dark {
+  background: rgba(11, 28, 44, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px rgba(11, 28, 44, 0.25);
+  color: #f4f2ee;
+}
+
+/* Soft white card (hybrid) */
+.soft-card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(11, 28, 44, 0.04);
+  box-shadow:
+    0 4px 24px rgba(11, 28, 44, 0.04),
+    0 1px 3px rgba(11, 28, 44, 0.03);
+}
+
+/* Subtle page grain */
 .bg-grain::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   z-index: 0;
 }
