@@ -56,7 +56,7 @@ export default function HomePage() {
           />
 
           <div className="relative mx-auto max-w-lg px-5 sm:max-w-xl">
-            <h1 className="animate-fade-up font-display text-[1.85rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl">
+            <h1 className="animate-fade-up font-display text-[1.9rem] font-bold leading-[1.12] tracking-tight sm:text-4xl lg:text-[2.75rem]">
               Build & grow with
               <br />
               scalable print and
@@ -100,9 +100,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="products" className="px-4 py-14 sm:px-6 sm:py-16">
+        <section id="products" className="section-round bg-[#eef2f8] px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
               Products
             </h2>
             <p className="mt-1.5 text-sm text-navy/50">
@@ -122,13 +122,13 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            <div className="h-scroll mt-6">
               {filtered.map((p) => (
-                <div key={p.title} className="card-liquid overflow-hidden p-3 sm:p-4">
+                <div key={p.title} className="card-liquid p-3 sm:p-4">
                   <div className="product-thumb">
                     <ProductIcon name={p.title} className="h-12 w-12 sm:h-14 sm:w-14" />
                   </div>
-                  <h3 className="mt-3 text-sm font-semibold text-navy sm:text-[15px]">
+                  <h3 className="mt-3 font-display text-sm font-semibold text-navy sm:text-[15px]">
                     {p.title}
                   </h3>
                   <p className="mt-0.5 text-xs text-navy/45">{p.cat}</p>
@@ -138,9 +138,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="how-it-works" className="px-4 py-14 sm:px-6 sm:py-16">
+        <section id="how-it-works" className="section-round bg-white px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
               How it works
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -184,7 +184,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-4 lg:grid-cols-5 lg:gap-5">
               <div className="card-liquid p-6 sm:p-8 lg:col-span-2">
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
                   Request a quote
                 </h2>
                 <p className="mt-3 text-navy/55">
