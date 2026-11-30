@@ -40,7 +40,6 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* Neumorphic raised surface */
 .neu {
   background: var(--bg-soft);
   border-radius: 1.5rem;
@@ -112,7 +111,6 @@ body {
     2px 2px 6px var(--shadow-dark);
 }
 
-/* Soft glass over neu */
 .glass-soft {
   background: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(16px) saturate(140%);
@@ -176,6 +174,7 @@ body {
 }
 
 .product-img-wrap {
+  position: relative;
   border-radius: 1.1rem;
   overflow: hidden;
   aspect-ratio: 1;
