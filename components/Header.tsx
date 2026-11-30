@@ -5,7 +5,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-const LOGO = "/file_00000000e36c8208be17e4bffacc931a.png";
+/** New brand mark — public/file_00000000aa4882088c4b2cdbb2eabddc.png */
+const LOGO = "/file_00000000aa4882088c4b2cdbb2eabddc.png";
 
 const nav = [
   { href: "#products", label: "Products" },
@@ -19,38 +20,38 @@ export default function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
-        <div className="glass-soft flex items-center justify-between rounded-full px-4 py-2.5 sm:px-5">
+        <div className="glass-soft flex items-center justify-between rounded-full px-3.5 py-2 sm:px-5 sm:py-2.5">
           <Link
             href="/"
-            className="flex items-center gap-2"
+            className="flex items-center gap-2.5"
             onClick={() => setOpen(false)}
           >
             <Image
               src={LOGO}
               alt="Constant AN Co."
-              width={120}
-              height={40}
-              className="h-7 w-auto object-contain"
+              width={140}
+              height={48}
+              className="h-8 w-auto object-contain sm:h-9"
               priority
             />
-            <span className="font-display text-[13px] font-semibold text-[var(--navy)] sm:text-sm">
+            <span className="hidden font-display text-[13px] font-semibold tracking-tight text-[var(--navy)] sm:inline">
               Constant AN Co.
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 text-[13px] font-semibold text-[var(--ink)]/70 md:flex">
+          <nav className="hidden items-center gap-0.5 text-[13px] font-semibold text-[var(--ink)]/65 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-1.5 transition hover:text-[var(--navy)]"
+                className="rounded-full px-3.5 py-1.5 transition hover:bg-white/40 hover:text-[var(--navy)]"
               >
                 {item.label}
               </Link>
             ))}
             <Link
               href="#quote"
-              className="neu-btn-fill ml-2 px-4 py-2 text-[12px] font-semibold"
+              className="neu-btn-fill ml-2 px-4 py-2 text-[12px] font-semibold tracking-wide"
             >
               Get a Quote
             </Link>
