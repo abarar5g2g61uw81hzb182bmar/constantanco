@@ -37,12 +37,12 @@ export default function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 text-sm font-medium text-navy/70 md:flex">
+          <nav className="hidden items-center gap-0.5 text-sm font-medium text-navy/65 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full px-3.5 py-1.5 transition hover:bg-navy/5 hover:text-navy"
+                className="rounded-full px-3.5 py-1.5 transition hover:bg-blue-pale hover:text-navy"
               >
                 {item.label}
               </Link>
@@ -52,7 +52,7 @@ export default function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="#quote"
-              className="neu-btn-dark hidden px-4 py-2 text-sm font-medium sm:inline-flex"
+              className="btn-primary hidden px-4 py-2 text-sm font-medium sm:inline-flex"
             >
               Request quote
             </Link>
@@ -60,7 +60,7 @@ export default function Header() {
             <button
               type="button"
               aria-label="Toggle menu"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy md:hidden neu-sm"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy shadow-sm md:hidden"
               onClick={() => setOpen((v) => !v)}
             >
               <div className="flex flex-col gap-1.5">
@@ -87,15 +87,14 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Mobile menu */}
         {open && (
-          <div className="glass-strong mt-2 rounded-2xl p-3 md:hidden">
+          <div className="glass-strong mt-2 rounded-2xl p-3 md:hidden animate-fade-up">
             <nav className="flex flex-col gap-0.5">
               {nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-navy/80 transition hover:bg-white/60"
+                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-navy/80 transition hover:bg-white/70"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
@@ -103,7 +102,7 @@ export default function Header() {
               ))}
               <Link
                 href="#quote"
-                className="neu-btn-dark mt-2 py-2.5 text-center text-sm font-medium"
+                className="btn-primary mt-2 py-2.5 text-center text-sm font-medium"
                 onClick={() => setOpen(false)}
               >
                 Request quote
