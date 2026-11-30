@@ -184,6 +184,44 @@ body {
   background: linear-gradient(145deg, #eef3f9, #dce5f0);
 }
 
+/* Horizontal product rail — ~2 cards visible on phone */
+.h-scroll-2 {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  margin-left: -1.25rem;
+  margin-right: -1.25rem;
+  padding: 0.25rem 1.25rem 0.75rem;
+  scrollbar-width: none;
+}
+.h-scroll-2::-webkit-scrollbar {
+  display: none;
+}
+.h-scroll-2 > * {
+  flex: 0 0 calc(50% - 0.4rem);
+  scroll-snap-align: start;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .h-scroll-2 {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    gap: 1rem;
+  }
+  .h-scroll-2 > * {
+    flex: 0 0 calc(33.333% - 0.7rem);
+  }
+}
+@media (min-width: 1024px) {
+  .h-scroll-2 > * {
+    flex: 0 0 calc(25% - 0.75rem);
+  }
+}
+
 @keyframes rise {
   from {
     opacity: 0;
