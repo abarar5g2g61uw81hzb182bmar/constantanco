@@ -198,7 +198,7 @@ export default function QuoteForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="btn-primary px-6 py-3 text-sm font-semibold disabled:opacity-60"
+          className="btn-dark px-6 py-3 text-sm font-semibold disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Submit enquiry"}
         </button>
