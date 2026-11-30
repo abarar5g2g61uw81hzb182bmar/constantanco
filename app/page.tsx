@@ -4,15 +4,11 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuoteForm from "@/components/QuoteForm";
 import ProductOrderSheet from "@/components/ProductOrderSheet";
-import Image from "next/image";
+import ProductSvg from "@/components/ProductSvg";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import {
-  catalogue,
-  getProductImage,
-  totalProductCount,
-} from "@/data/catalogue";
+import { catalogue, totalProductCount } from "@/data/catalogue";
 
 const steps = [
   {
@@ -118,7 +114,7 @@ export default function HomePage() {
                 Products
               </h2>
               <p className="mt-1 text-sm text-[var(--muted)]">
-                Tap a product → quantity & design → WhatsApp
+                Swipe sideways · 2 at a time · tap to order
               </p>
             </div>
 
@@ -153,7 +149,7 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+            <div className="h-scroll-2 mt-6">
               {visibleProducts.map((name) => (
                 <button
                   key={name}
@@ -161,14 +157,8 @@ export default function HomePage() {
                   onClick={() => setOrderProduct(name)}
                   className="neu-sm p-2.5 text-left transition active:scale-[0.98] sm:p-3"
                 >
-                  <div className="product-img-wrap relative">
-                    <Image
-                      src={getProductImage(name)}
-                      alt={name}
-                      fill
-                      sizes="(max-width:640px) 45vw, 180px"
-                      className="object-cover"
-                    />
+                  <div className="product-img-wrap">
+                    <ProductSvg name={name} className="h-full w-full" />
                   </div>
                   <h3 className="mt-2.5 font-display text-[13px] font-semibold leading-snug text-[var(--navy)] sm:text-sm">
                     {name}
