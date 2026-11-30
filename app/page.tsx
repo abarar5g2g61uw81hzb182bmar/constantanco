@@ -1,164 +1,132 @@
+"use client";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuoteForm from "@/components/QuoteForm";
+import LabelFan from "@/components/LabelFan";
 import Link from "next/link";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
+
+const products = [
+  { title: "Product Labels", cat: "Labels", price: "From ₹0.80 /pc" },
+  { title: "Die-Cut Stickers", cat: "Stickers", price: "From ₹1.20 /pc" },
+  { title: "Vinyl Stickers", cat: "Stickers", price: "From ₹1.50 /pc" },
+  { title: "Barcode Labels", cat: "Barcode", price: "From ₹0.60 /pc" },
+  { title: "QR Code Labels", cat: "Barcode", price: "From ₹0.70 /pc" },
+  { title: "Bottle & Jar Labels", cat: "Labels", price: "From ₹1.00 /pc" },
+];
+
+const filters = ["All", "Stickers", "Labels", "Barcode"];
 
 export default function HomePage() {
+  const [filter, setFilter] = useState("All");
+  const filtered =
+    filter === "All" ? products : products.filter((p) => p.cat === filter);
+
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      {/* Soft blue ambient */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-[#5b8fd4]/12 blur-3xl" />
-        <div className="absolute -right-32 top-40 h-[400px] w-[400px] rounded-full bg-[#1e3a5f]/8 blur-3xl" />
-        <div className="absolute bottom-20 left-1/3 h-72 w-72 rounded-full bg-[#C8A27A]/8 blur-3xl" />
-      </div>
-
       <Header />
 
-      <main className="relative z-10">
-        {/* ===== HERO — Flowfi style ===== */}
-        <section className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12 lg:pt-14">
-          <div className="hero-panel relative overflow-hidden px-6 py-12 text-center text-white sm:px-10 sm:py-16 lg:py-20">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-40"
-              style={{
-                background:
-                  "radial-gradient(ellipse 70% 50% at 50% 0%, rgba(91,143,212,0.35) 0%, transparent 60%)",
-              }}
-            />
+      <main>
+        {/* ===== HERO — full blue, mockup style ===== */}
+        <section className="hero-blue relative overflow-hidden pb-10 pt-24 text-center text-white sm:pb-14 sm:pt-28">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 80% 50% at 50% 20%, rgba(91,143,212,0.3) 0%, transparent 55%)",
+            }}
+          />
 
-            <div className="relative">
-              <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.22em] text-white/50">
-                Printing · Labels · Packaging
-              </p>
-              <h1 className="animate-fade-up delay-1 mx-auto mt-4 max-w-2xl font-display text-[2.1rem] font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
-                Labels & stickers
-                <br />
-                built for brands
-                <br />
-                that mean business.
-              </h1>
-              <p className="animate-fade-up delay-2 mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-white/55">
-                Custom product labels, die-cut stickers and packaging solutions
-                for businesses across India.
-              </p>
+          <div className="relative mx-auto max-w-lg px-5 sm:max-w-xl">
+            <h1 className="animate-fade-up font-display text-[1.85rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl">
+              Build & grow with
+              <br />
+              scalable print and
+              <br />
+              packaging solutions
+            </h1>
+            <p className="animate-fade-up delay-1 mx-auto mt-4 max-w-sm text-[14px] leading-relaxed text-white/55 sm:text-[15px]">
+              Custom stickers, labels and packaging for businesses across India.
+            </p>
 
-              <div className="animate-fade-up delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="#quote"
-                  className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-navy shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
-                >
-                  Start an enquiry
-                </Link>
-                <Link
-                  href="#products"
-                  className="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
-                >
-                  View products
-                </Link>
-              </div>
-
-              {/* Floating product cards — 3D depth vibe */}
-              <div className="animate-fade-up delay-4 relative mx-auto mt-12 flex max-w-lg items-end justify-center gap-3 sm:mt-14 sm:gap-4">
-                <div className="float-card hidden w-28 -rotate-6 p-3 text-left sm:block">
-                  <div className="h-1.5 w-8 rounded-full bg-brass/80" />
-                  <p className="mt-2 text-[11px] font-semibold text-navy">
-                    Die-Cut
-                  </p>
-                  <p className="mt-0.5 text-[10px] text-navy/50">Custom shape</p>
-                </div>
-                <div className="float-card z-10 w-36 p-4 text-left sm:w-40">
-                  <div className="h-1.5 w-10 rounded-full bg-[#5b8fd4]" />
-                  <p className="mt-2.5 text-xs font-semibold text-navy">
-                    Product Labels
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-navy/50">
-                    Bottle · Jar · Box
-                  </p>
-                  <div className="mt-3 flex gap-1">
-                    <span className="rounded-full bg-blue-pale px-2 py-0.5 text-[9px] font-medium text-blue-mid">
-                      Bulk
-                    </span>
-                    <span className="rounded-full bg-[#f5efe6] px-2 py-0.5 text-[9px] font-medium text-brass">
-                      Custom
-                    </span>
-                  </div>
-                </div>
-                <div className="float-card hidden w-28 rotate-6 p-3 text-left sm:block">
-                  <div className="h-1.5 w-8 rounded-full bg-navy/30" />
-                  <p className="mt-2 text-[11px] font-semibold text-navy">
-                    Barcode
-                  </p>
-                  <p className="mt-0.5 text-[10px] text-navy/50">QR · SKU</p>
-                </div>
-              </div>
+            <div className="animate-fade-up delay-2 mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="#quote"
+                className="btn-dark px-6 py-3 text-sm font-semibold"
+              >
+                Get a Quote
+              </Link>
+              <Link
+                href="#products"
+                className="btn-light px-6 py-3 text-sm font-semibold"
+              >
+                Products
+              </Link>
             </div>
+
+            <div className="animate-fade-up delay-3 mt-10 sm:mt-12">
+              <LabelFan />
+            </div>
+
+            <p className="animate-fade-up delay-4 mt-2 font-display text-base font-semibold text-white sm:text-lg">
+              Allows Extreme Margin!
+            </p>
+            <p className="animate-fade-up delay-4 mt-1 text-xs text-white/45 sm:text-sm">
+              Manufacturing & supply · Pan-India · B2B and bulk orders
+            </p>
           </div>
 
-          <div className="animate-fade-up delay-5 mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs font-medium text-navy/45">
-            <span>
-              <strong className="text-navy">B2B</strong> focus
-            </span>
-            <span>
-              <strong className="text-navy">Pan-India</strong> supply
-            </span>
-            <span>
-              <strong className="text-navy">50%</strong> advance
-            </span>
-            <span>
-              Based in <strong className="text-navy">Odisha</strong>
-            </span>
+          <div className="relative z-10 mx-auto mt-8 max-w-sm px-5 sm:mt-10 sm:max-w-md">
+            <div className="card-soft animate-fade-up delay-5 px-5 py-4 text-left">
+              <p className="text-sm font-semibold text-navy">
+                Local + nationwide supply
+              </p>
+              <p className="mt-0.5 text-xs text-navy/50">
+                Kendrapara, Odisha to all of India
+              </p>
+            </div>
           </div>
         </section>
 
         {/* ===== PRODUCTS ===== */}
-        <section id="products" className="px-4 py-14 sm:px-6 sm:py-16">
+        <section id="products" className="bg-[#f4f6fb] px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <div className="mb-10 max-w-xl">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-                What we make
-              </h2>
-              <p className="mt-3 text-navy/55">
-                Materials, shapes and finishes your brand needs.
-              </p>
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
+              Products
+            </h2>
+            <p className="mt-1.5 text-sm text-navy/50">
+              Stickers & labels made to your spec
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFilter(f)}
+                  className={cn(
+                    "chip",
+                    filter === f ? "chip-active" : "chip-idle"
+                  )}
+                >
+                  {f}
+                </button>
+              ))}
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                {
-                  title: "Product Labels",
-                  desc: "Bottle, jar, cosmetics, food packaging and brand identity labels.",
-                },
-                {
-                  title: "Die-Cut Stickers",
-                  desc: "Custom shapes, logo stickers and promotional cut-to-shape work.",
-                },
-                {
-                  title: "Barcode & QR Labels",
-                  desc: "Readable codes for inventory, packaging and product tracking.",
-                },
-                {
-                  title: "Vinyl & PVC Stickers",
-                  desc: "Durable materials for outdoor, packaging and branding use.",
-                },
-                {
-                  title: "Paper Stickers",
-                  desc: "Sheet stickers, promotional runs and everyday labelling.",
-                },
-                {
-                  title: "Custom Packaging Labels",
-                  desc: "Labels designed around your packaging line and brand system.",
-                },
-              ].map((card) => (
-                <div key={card.title} className="card-3d p-5 sm:p-6">
-                  <div className="mb-3 h-1.5 w-8 rounded-full bg-gradient-to-r from-[#5b8fd4] to-brass" />
-                  <h3 className="font-display text-base font-semibold text-navy">
-                    {card.title}
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+              {filtered.map((p) => (
+                <div key={p.title} className="card-3d overflow-hidden p-3 sm:p-4">
+                  <div className="product-thumb">
+                    <div className="h-10 w-10 rounded-lg border-2 border-white/40 bg-white/15 sm:h-12 sm:w-12" />
+                  </div>
+                  <h3 className="mt-3 text-sm font-semibold text-navy sm:text-[15px]">
+                    {p.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy/55">
-                    {card.desc}
-                  </p>
+                  <p className="mt-0.5 text-xs text-navy/45">{p.price}</p>
                 </div>
               ))}
             </div>
@@ -166,10 +134,10 @@ export default function HomePage() {
         </section>
 
         {/* ===== CUSTOMISATION ===== */}
-        <section id="customisation" className="px-4 py-14 sm:px-6 sm:py-16">
+        <section id="customisation" className="bg-white px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <div className="grid items-stretch gap-4 lg:grid-cols-5 lg:gap-5">
-              <div className="card-3d-static p-6 sm:p-8 lg:col-span-3">
+              <div className="card-soft p-6 sm:p-8 lg:col-span-3">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
                   Built around your specs
                 </h2>
@@ -208,7 +176,7 @@ export default function HomePage() {
         </section>
 
         {/* ===== HOW IT WORKS ===== */}
-        <section id="how-it-works" className="px-4 py-14 sm:px-6 sm:py-16">
+        <section id="how-it-works" className="bg-[#f4f6fb] px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
               How it works
@@ -253,10 +221,10 @@ export default function HomePage() {
         </section>
 
         {/* ===== QUOTE ===== */}
-        <section id="quote" className="px-4 py-14 sm:px-6 sm:py-16">
+        <section id="quote" className="bg-white px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-4 lg:grid-cols-5 lg:gap-5">
-              <div className="card-3d-static p-6 sm:p-8 lg:col-span-2">
+              <div className="card-soft p-6 sm:p-8 lg:col-span-2">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
                   Request a quote
                 </h2>
@@ -285,7 +253,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="card-3d-static p-5 sm:p-7 lg:col-span-3">
+              <div className="card-soft p-5 sm:p-7 lg:col-span-3">
                 <QuoteForm />
               </div>
             </div>
