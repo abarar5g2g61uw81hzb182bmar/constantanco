@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+const LOGO = "/file_00000000e36c8208be17e4bffacc931a.png";
+
 export default function Footer() {
   return (
     <footer id="contact" className="px-4 pb-8 pt-4 sm:px-6">
@@ -9,11 +11,11 @@ export default function Footer() {
             <div>
               <div className="flex items-center gap-2.5">
                 <Image
-                  src="/logo-an.svg"
+                  src={LOGO}
                   alt="Constant AN Co."
                   width={36}
-                  height={24}
-                  className="h-6 w-auto brightness-0 invert"
+                  height={36}
+                  className="h-8 w-8 rounded-full object-cover ring-2 ring-white/20"
                 />
                 <span className="font-display text-base font-semibold">
                   Constant AN Co.
