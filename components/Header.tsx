@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
+const LOGO = "/file_00000000e36c8208be17e4bffacc931a.png";
+
 const nav = [
   { href: "#products", label: "Products" },
-  { href: "#customisation", label: "Customisation" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#quote", label: "Get a Quote" },
 ];
@@ -26,20 +28,25 @@ export default function Header() {
       <div className="mx-auto max-w-6xl">
         <div
           className={cn(
-            "flex items-center justify-between rounded-full px-4 py-2.5 transition-all duration-300 sm:px-5",
+            "flex items-center justify-between rounded-full px-4 py-2 transition-all duration-500 sm:px-5",
             scrolled || open
               ? "glass-pill"
-              : "bg-white/15 backdrop-blur-md border border-white/20"
+              : "border border-white/20 bg-white/10 backdrop-blur-xl"
           )}
         >
           <Link
             href="/"
-            className="flex items-center gap-2"
+            className="flex items-center gap-2.5"
             onClick={() => setOpen(false)}
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-white text-xs font-bold">
-              C
-            </div>
+            <Image
+              src={LOGO}
+              alt="Constant AN Co."
+              width={36}
+              height={36}
+              className="h-8 w-8 rounded-full object-cover"
+              priority
+            />
             <span
               className={cn(
                 "font-display text-sm font-semibold tracking-tight sm:text-[15px]",
@@ -56,10 +63,10 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 transition",
+                  "rounded-full px-3.5 py-1.5 transition-all duration-300",
                   scrolled
                     ? "text-navy/65 hover:bg-blue-pale hover:text-navy"
-                    : "text-white/75 hover:bg-white/10 hover:text-white"
+                    : "text-white/75 hover:bg-white/15 hover:text-white"
                 )}
               >
                 {item.label}
@@ -71,29 +78,31 @@ export default function Header() {
             type="button"
             aria-label="Toggle menu"
             className={cn(
-              "inline-flex h-9 w-9 items-center justify-center rounded-full md:hidden",
-              scrolled || open ? "bg-navy/5 text-navy" : "bg-white/15 text-white"
+              "inline-flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300 md:hidden",
+              scrolled || open
+                ? "bg-navy/5 text-navy"
+                : "bg-white/15 text-white"
             )}
             onClick={() => setOpen((v) => !v)}
           >
             <div className="flex flex-col gap-1.5">
               <span
                 className={cn(
-                  "h-0.5 w-4 origin-center transition",
+                  "h-0.5 w-4 origin-center transition-all duration-300",
                   scrolled || open ? "bg-navy" : "bg-white",
                   open && "translate-y-[3.5px] rotate-45"
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-4 transition",
+                  "h-0.5 w-4 transition-all duration-300",
                   scrolled || open ? "bg-navy" : "bg-white",
                   open && "opacity-0"
                 )}
               />
               <span
                 className={cn(
-                  "h-0.5 w-4 origin-center transition",
+                  "h-0.5 w-4 origin-center transition-all duration-300",
                   scrolled || open ? "bg-navy" : "bg-white",
                   open && "-translate-y-[3.5px] -rotate-45"
                 )}
@@ -109,7 +118,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-navy/80 transition hover:bg-blue-pale"
+                  className="rounded-xl px-3 py-2.5 text-sm font-medium text-navy/80 transition hover:bg-blue-pale active:scale-[0.98]"
                   onClick={() => setOpen(false)}
                 >
                   {item.label}
