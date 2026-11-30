@@ -4,15 +4,15 @@
 
 :root {
   --navy: #0B1C2C;
-  --navy-soft: #1a2f42;
-  --ivory: #F7F5F2;
-  --ivory-card: #FFFFFF;
+  --blue-deep: #1e3a5f;
+  --blue-mid: #3b6ba5;
+  --blue-soft: #5b8fd4;
+  --blue-pale: #e8f0fa;
+  --blue-bg: #f0f5fb;
+  --ivory: #F8FAFC;
   --brass: #C8A27A;
-  --brass-soft: #d4b48e;
-  --shadow-light: #ffffff;
-  --shadow-dark: #d1cdc6;
-  --text: #1a2430;
-  --text-muted: #5c6773;
+  --text: #0f1c2e;
+  --text-muted: #5a6b7d;
 }
 
 html {
@@ -20,20 +20,19 @@ html {
 }
 
 body {
-  background-color: var(--ivory);
+  background: linear-gradient(180deg, #eef3f9 0%, #f8fafc 40%, #f8fafc 100%);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: rgba(200, 162, 122, 0.28);
+  background-color: rgba(91, 143, 212, 0.25);
   color: var(--navy);
 }
 
 :focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 2px solid var(--blue-soft);
   outline-offset: 2px;
 }
 
@@ -41,112 +40,154 @@ body {
   font-family: var(--font-display), system-ui, sans-serif;
 }
 
-/* ========== NEUMORPHISM ========== */
-.neu {
-  background: var(--ivory);
+/* Soft elevated card — 3D depth vibe */
+.card-3d {
+  background: #ffffff;
   border-radius: 1.25rem;
+  border: 1px solid rgba(30, 58, 95, 0.06);
   box-shadow:
-    8px 8px 20px var(--shadow-dark),
-    -8px -8px 20px var(--shadow-light);
+    0 1px 2px rgba(15, 28, 46, 0.04),
+    0 8px 24px rgba(15, 28, 46, 0.06),
+    0 20px 48px rgba(15, 28, 46, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.card-3d:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow:
+    0 4px 12px rgba(15, 28, 46, 0.06),
+    0 16px 40px rgba(15, 28, 46, 0.1),
+    0 32px 64px rgba(30, 58, 95, 0.08);
 }
 
-.neu-sm {
-  background: var(--ivory);
-  border-radius: 1rem;
+.card-3d-static {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(30, 58, 95, 0.06);
   box-shadow:
-    5px 5px 12px var(--shadow-dark),
-    -5px -5px 12px var(--shadow-light);
+    0 1px 2px rgba(15, 28, 46, 0.04),
+    0 8px 24px rgba(15, 28, 46, 0.06),
+    0 20px 48px rgba(15, 28, 46, 0.04);
 }
 
-.neu-inset {
-  background: var(--ivory);
-  border-radius: 1rem;
-  box-shadow:
-    inset 4px 4px 10px var(--shadow-dark),
-    inset -4px -4px 10px var(--shadow-light);
-}
-
-.neu-btn {
-  background: var(--ivory);
-  border-radius: 9999px;
-  box-shadow:
-    5px 5px 12px var(--shadow-dark),
-    -5px -5px 12px var(--shadow-light);
-  transition: box-shadow 0.2s ease, transform 0.15s ease;
-}
-.neu-btn:hover {
-  box-shadow:
-    3px 3px 8px var(--shadow-dark),
-    -3px -3px 8px var(--shadow-light);
-}
-.neu-btn:active {
-  box-shadow:
-    inset 3px 3px 8px var(--shadow-dark),
-    inset -3px -3px 8px var(--shadow-light);
-}
-
-.neu-btn-dark {
-  background: linear-gradient(145deg, #122536, #0B1C2C);
-  color: #f4f2ee;
-  border-radius: 9999px;
-  box-shadow:
-    5px 5px 14px rgba(11, 28, 44, 0.35),
-    -3px -3px 10px rgba(255, 255, 255, 0.08);
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-}
-.neu-btn-dark:hover {
-  box-shadow:
-    3px 3px 10px rgba(11, 28, 44, 0.3),
-    -2px -2px 8px rgba(255, 255, 255, 0.1);
-}
-
-/* ========== GLASSMORPHISM ========== */
+/* Glass */
 .glass {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow:
-    0 8px 32px rgba(11, 28, 44, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 32px rgba(15, 28, 46, 0.06);
 }
 
 .glass-strong {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 40px rgba(15, 28, 46, 0.07);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(145deg, #1e3a5f, #0B1C2C);
+  color: #fff;
+  border-radius: 9999px;
+  box-shadow:
+    0 4px 14px rgba(11, 28, 44, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(11, 28, 44, 0.3);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--navy);
+  border-radius: 9999px;
+  border: 1px solid rgba(30, 58, 95, 0.1);
+  box-shadow: 0 2px 8px rgba(15, 28, 46, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  background: #f8fafc;
+  box-shadow: 0 4px 14px rgba(15, 28, 46, 0.08);
+}
+
+/* Hero gradient panel */
+.hero-panel {
+  background: linear-gradient(145deg, #1a3352 0%, #0B1C2C 50%, #12253a 100%);
+  border-radius: 1.75rem;
+  box-shadow:
+    0 20px 60px rgba(11, 28, 44, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Fade-in animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* Floating label cards (decorative 3D vibe) */
+.float-card {
+  background: linear-gradient(145deg, #ffffff, #f0f5fb);
+  border-radius: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
-    0 10px 40px rgba(11, 28, 44, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    0 8px 24px rgba(15, 28, 46, 0.1),
+    0 2px 6px rgba(15, 28, 46, 0.06);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.float-card:hover {
+  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
 }
 
-.glass-dark {
-  background: rgba(11, 28, 44, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 40px rgba(11, 28, 44, 0.25);
-  color: #f4f2ee;
+/* Input */
+.input-soft {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(30, 58, 95, 0.08);
+  background: #fff;
+  padding: 0.7rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-
-/* Soft white card (hybrid) */
-.soft-card {
-  background: #ffffff;
-  border-radius: 1.5rem;
-  border: 1px solid rgba(11, 28, 44, 0.04);
-  box-shadow:
-    0 4px 24px rgba(11, 28, 44, 0.04),
-    0 1px 3px rgba(11, 28, 44, 0.03);
+.input-soft::placeholder {
+  color: rgba(15, 28, 46, 0.3);
 }
-
-/* Subtle page grain */
-.bg-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  z-index: 0;
+.input-soft:focus {
+  border-color: rgba(91, 143, 212, 0.5);
+  box-shadow: 0 0 0 3px rgba(91, 143, 212, 0.12);
 }
