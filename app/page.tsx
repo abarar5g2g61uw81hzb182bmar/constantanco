@@ -4,17 +4,18 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuoteForm from "@/components/QuoteForm";
 import LabelFan from "@/components/LabelFan";
+import { ProductIcon } from "@/components/ProductIcons";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const products = [
-  { title: "Product Labels", cat: "Labels", price: "From ₹0.80 /pc" },
-  { title: "Die-Cut Stickers", cat: "Stickers", price: "From ₹1.20 /pc" },
-  { title: "Vinyl Stickers", cat: "Stickers", price: "From ₹1.50 /pc" },
-  { title: "Barcode Labels", cat: "Barcode", price: "From ₹0.60 /pc" },
-  { title: "QR Code Labels", cat: "Barcode", price: "From ₹0.70 /pc" },
-  { title: "Bottle & Jar Labels", cat: "Labels", price: "From ₹1.00 /pc" },
+  { title: "Product Labels", cat: "Labels" },
+  { title: "Die-Cut Stickers", cat: "Stickers" },
+  { title: "Vinyl Stickers", cat: "Stickers" },
+  { title: "Barcode Labels", cat: "Barcode" },
+  { title: "QR Code Labels", cat: "Barcode" },
+  { title: "Bottle & Jar Labels", cat: "Labels" },
 ];
 
 const filters = ["All", "Stickers", "Labels", "Barcode"];
@@ -25,11 +26,25 @@ export default function HomePage() {
     filter === "All" ? products : products.filter((p) => p.cat === filter);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-hidden page-load">
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <div
+          className="liquid-blob absolute -left-32 top-20 h-80 w-80 bg-[#5b8fd4]"
+          style={{ animationDelay: "0s" }}
+        />
+        <div
+          className="liquid-blob absolute -right-24 top-1/3 h-96 w-96 bg-[#1e3a5f]"
+          style={{ animationDelay: "-4s", opacity: 0.2 }}
+        />
+        <div
+          className="liquid-blob absolute bottom-32 left-1/4 h-64 w-64 bg-[#C8A27A]"
+          style={{ animationDelay: "-7s", opacity: 0.18 }}
+        />
+      </div>
+
       <Header />
 
-      <main>
-        {/* ===== HERO — full blue, mockup style ===== */}
+      <main className="relative z-10">
         <section className="hero-blue relative overflow-hidden pb-10 pt-24 text-center text-white sm:pb-14 sm:pt-28">
           <div
             aria-hidden
@@ -53,16 +68,10 @@ export default function HomePage() {
             </p>
 
             <div className="animate-fade-up delay-2 mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="#quote"
-                className="btn-dark px-6 py-3 text-sm font-semibold"
-              >
+              <Link href="#quote" className="btn-dark px-6 py-3 text-sm font-semibold">
                 Get a Quote
               </Link>
-              <Link
-                href="#products"
-                className="btn-light px-6 py-3 text-sm font-semibold"
-              >
+              <Link href="#products" className="btn-light px-6 py-3 text-sm font-semibold">
                 Products
               </Link>
             </div>
@@ -80,19 +89,18 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 mx-auto mt-8 max-w-sm px-5 sm:mt-10 sm:max-w-md">
-            <div className="card-soft animate-fade-up delay-5 px-5 py-4 text-left">
-              <p className="text-sm font-semibold text-navy">
+            <div className="liquid-glass animate-fade-up delay-5 rounded-2xl px-5 py-4 text-left">
+              <p className="text-sm font-semibold text-white">
                 Local + nationwide supply
               </p>
-              <p className="mt-0.5 text-xs text-navy/50">
+              <p className="mt-0.5 text-xs text-white/55">
                 Kendrapara, Odisha to all of India
               </p>
             </div>
           </div>
         </section>
 
-        {/* ===== PRODUCTS ===== */}
-        <section id="products" className="bg-[#f4f6fb] px-4 py-14 sm:px-6 sm:py-16">
+        <section id="products" className="px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
               Products
@@ -107,10 +115,7 @@ export default function HomePage() {
                   key={f}
                   type="button"
                   onClick={() => setFilter(f)}
-                  className={cn(
-                    "chip",
-                    filter === f ? "chip-active" : "chip-idle"
-                  )}
+                  className={cn("chip", filter === f ? "chip-active" : "chip-idle")}
                 >
                   {f}
                 </button>
@@ -119,64 +124,21 @@ export default function HomePage() {
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
               {filtered.map((p) => (
-                <div key={p.title} className="card-3d overflow-hidden p-3 sm:p-4">
+                <div key={p.title} className="card-liquid overflow-hidden p-3 sm:p-4">
                   <div className="product-thumb">
-                    <div className="h-10 w-10 rounded-lg border-2 border-white/40 bg-white/15 sm:h-12 sm:w-12" />
+                    <ProductIcon name={p.title} className="h-12 w-12 sm:h-14 sm:w-14" />
                   </div>
                   <h3 className="mt-3 text-sm font-semibold text-navy sm:text-[15px]">
                     {p.title}
                   </h3>
-                  <p className="mt-0.5 text-xs text-navy/45">{p.price}</p>
+                  <p className="mt-0.5 text-xs text-navy/45">{p.cat}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ===== CUSTOMISATION ===== */}
-        <section id="customisation" className="bg-white px-4 py-14 sm:px-6 sm:py-16">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid items-stretch gap-4 lg:grid-cols-5 lg:gap-5">
-              <div className="card-soft p-6 sm:p-8 lg:col-span-3">
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-                  Built around your specs
-                </h2>
-                <p className="mt-3 max-w-md text-navy/55">
-                  Send your artwork, dimensions and material preferences. We
-                  match shape, finish and quantity to your product.
-                </p>
-                <ul className="mt-7 space-y-3 text-sm text-navy/70">
-                  {[
-                    "Your artwork or our suggested templates",
-                    "Custom dimensions and die-cut shapes",
-                    "Material options (paper, vinyl, PVC and more)",
-                    "Bulk and recurring order support",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5b8fd4]" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="card-3d flex flex-col justify-center bg-gradient-to-br from-[#1e3a5f] to-[#0B1C2C] p-6 text-white sm:p-8 lg:col-span-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/40">
-                  Payment structure
-                </p>
-                <p className="mt-3 font-display text-xl font-semibold leading-snug sm:text-2xl">
-                  50% advance after design approval
-                </p>
-                <p className="mt-3 text-sm text-white/50">
-                  Remaining 50% before dispatch. Clear stages, no surprises.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ===== HOW IT WORKS ===== */}
-        <section id="how-it-works" className="bg-[#f4f6fb] px-4 py-14 sm:px-6 sm:py-16">
+        <section id="how-it-works" className="px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
               How it works
@@ -204,27 +166,24 @@ export default function HomePage() {
                   text: "Print, finish, quality check, then balance before ship.",
                 },
               ].map((s) => (
-                <div key={s.step} className="card-3d p-5 sm:p-6">
+                <div key={s.step} className="card-liquid p-5 sm:p-6">
                   <p className="font-display text-sm font-semibold text-[#5b8fd4]">
                     {s.step}
                   </p>
                   <h3 className="mt-2 font-display text-base font-semibold text-navy">
                     {s.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy/55">
-                    {s.text}
-                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-navy/55">{s.text}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ===== QUOTE ===== */}
-        <section id="quote" className="bg-white px-4 py-14 sm:px-6 sm:py-16">
+        <section id="quote" className="px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-4 lg:grid-cols-5 lg:gap-5">
-              <div className="card-soft p-6 sm:p-8 lg:col-span-2">
+              <div className="card-liquid p-6 sm:p-8 lg:col-span-2">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
                   Request a quote
                 </h2>
@@ -253,7 +212,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="card-soft p-5 sm:p-7 lg:col-span-3">
+              <div className="card-liquid p-5 sm:p-7 lg:col-span-3">
                 <QuoteForm />
               </div>
             </div>
