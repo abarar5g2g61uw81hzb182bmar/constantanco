@@ -21,41 +21,41 @@ export default function HomePage() {
 
       <main className="relative z-10">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:pt-16">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
+        <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:pt-16">
+          <div className="grid items-center gap-5 lg:grid-cols-12 lg:gap-6">
             <div className="lg:col-span-5">
-              <div className="soft-card p-6 sm:p-8">
+              <div className="soft-card p-5 sm:p-8">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brass">
                   Printing · Labels · Packaging
                 </p>
-                <h1 className="font-display text-[2.15rem] font-semibold leading-[1.08] tracking-tight text-navy sm:text-4xl lg:text-[2.75rem]">
+                <h1 className="font-display text-[2rem] font-semibold leading-[1.08] tracking-tight text-navy sm:text-4xl lg:text-[2.75rem]">
                   Labels & stickers
                   <br />
                   built for brands
                   <br />
                   that mean business.
                 </h1>
-                <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-navy/60">
+                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-navy/60">
                   Custom product labels, die-cut stickers and packaging
                   solutions for businesses across India.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
                     href="#quote"
-                    className="neu-btn-dark px-6 py-3 text-sm font-semibold"
+                    className="neu-btn-dark px-5 py-2.5 text-sm font-semibold sm:px-6 sm:py-3"
                   >
                     Start an enquiry
                   </Link>
                   <Link
                     href="#products"
-                    className="neu-btn px-6 py-3 text-sm font-semibold text-navy"
+                    className="neu-btn px-5 py-2.5 text-sm font-semibold text-navy sm:px-6 sm:py-3"
                   >
                     View products
                   </Link>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-navy/50">
+                <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-navy/50">
                   <span>
                     <span className="text-navy">B2B</span> focus
                   </span>
@@ -69,10 +69,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 3D */}
+            {/* 3D — constrained height on mobile */}
             <div className="lg:col-span-7">
-              <div className="soft-card relative overflow-hidden p-3 sm:p-4">
-                <div className="relative aspect-[4/3] w-full">
+              <div className="soft-card relative overflow-hidden p-2 sm:p-4">
+                <div className="relative mx-auto h-[220px] w-full max-w-md sm:h-[280px] sm:max-w-none md:h-[320px] lg:h-[380px]">
                   <Hero3D />
                 </div>
               </div>
@@ -81,9 +81,9 @@ export default function HomePage() {
         </section>
 
         {/* Products */}
-        <section id="products" className="px-4 py-16 sm:px-6">
+        <section id="products" className="px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <div className="mb-10 max-w-xl">
+            <div className="mb-8 max-w-xl sm:mb-10">
               <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
                 What we make
               </h2>
@@ -138,10 +138,10 @@ export default function HomePage() {
         </section>
 
         {/* Customisation */}
-        <section id="customisation" className="px-4 py-16 sm:px-6">
+        <section id="customisation" className="px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <div className="grid items-stretch gap-5 lg:grid-cols-5">
-              <div className="soft-card p-6 sm:p-8 lg:col-span-3">
+            <div className="grid items-stretch gap-4 lg:grid-cols-5 lg:gap-5">
+              <div className="soft-card p-5 sm:p-8 lg:col-span-3">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
                   Built around your specs
                 </h2>
@@ -149,7 +149,7 @@ export default function HomePage() {
                   Send your artwork, dimensions and material preferences. We
                   match shape, finish and quantity to your product.
                 </p>
-                <ul className="mt-7 space-y-3 text-sm text-navy/70">
+                <ul className="mt-6 space-y-3 text-sm text-navy/70 sm:mt-7">
                   {[
                     "Your artwork or our suggested templates",
                     "Custom dimensions and die-cut shapes",
@@ -164,7 +164,7 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div className="glass rounded-3xl p-6 sm:p-8 lg:col-span-2">
+              <div className="glass rounded-3xl p-5 sm:p-8 lg:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-brass">
                   Payment structure
                 </p>
@@ -180,12 +180,12 @@ export default function HomePage() {
         </section>
 
         {/* How it works */}
-        <section id="how-it-works" className="px-4 py-16 sm:px-6">
+        <section id="how-it-works" className="px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
               How it works
             </h2>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
                   step: "01",
@@ -225,10 +225,10 @@ export default function HomePage() {
         </section>
 
         {/* Quote */}
-        <section id="quote" className="px-4 py-16 sm:px-6">
+        <section id="quote" className="px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl">
-            <div className="grid gap-5 lg:grid-cols-5">
-              <div className="soft-card p-6 sm:p-8 lg:col-span-2">
+            <div className="grid gap-4 lg:grid-cols-5 lg:gap-5">
+              <div className="soft-card p-5 sm:p-8 lg:col-span-2">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
                   Request a quote
                 </h2>
@@ -236,7 +236,7 @@ export default function HomePage() {
                   Tell us what you need. We’ll reply with a clear quotation and
                   next steps.
                 </p>
-                <div className="mt-7 space-y-3 text-sm text-navy/65">
+                <div className="mt-6 space-y-3 text-sm text-navy/65 sm:mt-7">
                   <p>
                     <span className="font-medium text-navy">Email</span>
                     <br />
