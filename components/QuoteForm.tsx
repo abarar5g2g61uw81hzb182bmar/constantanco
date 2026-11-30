@@ -61,9 +61,9 @@ export default function QuoteForm() {
   if (status === "success") {
     return (
       <div className="flex flex-col items-center py-8 text-center">
-        <div className="neu-sm mb-4 flex h-14 w-14 items-center justify-center rounded-full">
+        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-pale">
           <svg
-            className="h-6 w-6 text-navy"
+            className="h-6 w-6 text-[#3b6ba5]"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -85,7 +85,7 @@ export default function QuoteForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-5 text-sm font-medium text-brass hover:underline"
+          className="mt-5 text-sm font-medium text-[#3b6ba5] hover:underline"
         >
           Send another enquiry
         </button>
@@ -102,7 +102,7 @@ export default function QuoteForm() {
             required
             value={form.name}
             onChange={handleChange}
-            className={inputClass}
+            className="input-soft"
             placeholder="Full name"
           />
         </Field>
@@ -111,7 +111,7 @@ export default function QuoteForm() {
             name="business"
             value={form.business}
             onChange={handleChange}
-            className={inputClass}
+            className="input-soft"
             placeholder="Company / brand"
           />
         </Field>
@@ -125,7 +125,7 @@ export default function QuoteForm() {
             required
             value={form.email}
             onChange={handleChange}
-            className={inputClass}
+            className="input-soft"
             placeholder="you@company.com"
           />
         </Field>
@@ -136,7 +136,7 @@ export default function QuoteForm() {
             required
             value={form.phone}
             onChange={handleChange}
-            className={inputClass}
+            className="input-soft"
             placeholder="+91 ..."
           />
         </Field>
@@ -148,7 +148,7 @@ export default function QuoteForm() {
             name="pincode"
             value={form.pincode}
             onChange={handleChange}
-            className={inputClass}
+            className="input-soft"
             placeholder="6-digit PIN"
             maxLength={6}
           />
@@ -158,7 +158,7 @@ export default function QuoteForm() {
             name="product"
             value={form.product}
             onChange={handleChange}
-            className={cn(inputClass, "appearance-none")}
+            className={cn("input-soft", "appearance-none")}
           >
             <option value="">Select…</option>
             {productTypes.map((p) => (
@@ -175,7 +175,7 @@ export default function QuoteForm() {
           name="quantity"
           value={form.quantity}
           onChange={handleChange}
-          className={inputClass}
+          className="input-soft"
           placeholder="e.g. 5,000 labels"
         />
       </Field>
@@ -186,7 +186,7 @@ export default function QuoteForm() {
           rows={3}
           value={form.message}
           onChange={handleChange}
-          className={cn(inputClass, "resize-y")}
+          className={cn("input-soft", "resize-y")}
           placeholder="Material, size, shape, finish, or any other notes…"
         />
       </Field>
@@ -198,7 +198,7 @@ export default function QuoteForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="neu-btn-dark px-6 py-3 text-sm font-semibold disabled:opacity-60"
+          className="btn-primary px-6 py-3 text-sm font-semibold disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Submit enquiry"}
         </button>
@@ -226,12 +226,9 @@ function Field({
     <label className="block">
       <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-navy/45">
         {label}
-        {required && <span className="text-brass"> *</span>}
+        {required && <span className="text-[#5b8fd4]"> *</span>}
       </span>
       {children}
     </label>
   );
 }
-
-const inputClass =
-  "w-full rounded-xl border border-navy/[0.06] bg-white/80 px-3.5 py-2.5 text-sm text-navy placeholder:text-navy/30 outline-none transition focus:border-brass/40 focus:ring-2 focus:ring-brass/15";
