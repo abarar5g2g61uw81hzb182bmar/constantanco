@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WebGLBackground from "@/components/WebGLBackground";
+import Hero3D from "@/components/Hero3D";
 import QuoteForm from "@/components/QuoteForm";
 import Link from "next/link";
 
@@ -12,58 +13,63 @@ export default function HomePage() {
       <Header />
 
       <main className="relative z-10">
-        {/* Hero */}
-        <section className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pt-28">
-          <div className="max-w-3xl">
-            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-brass">
-              Printing · Labels · Packaging
-            </p>
-            <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-navy sm:text-5xl lg:text-6xl">
-              Labels & stickers
-              <br />
-              built for brands
-              <br />
-              that mean business.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy/70">
-              We manufacture custom stickers, product labels and packaging
-              solutions for businesses across India. Precision, volume and
-              clear communication — from first enquiry to final dispatch.
-            </p>
+        {/* Hero — AD Partsol inspired layout */}
+        <section className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:pt-20">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            {/* Copy */}
+            <div className="lg:col-span-6 xl:col-span-5">
+              <p className="mb-4 text-sm font-medium uppercase tracking-[0.22em] text-brass">
+                Printing · Labels · Packaging
+              </p>
+              <h1 className="font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-[3.4rem]">
+                Labels & stickers
+                <br />
+                built for brands
+                <br />
+                that mean business.
+              </h1>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-navy/65 sm:text-lg">
+                Custom product labels, die-cut stickers and packaging solutions
+                for businesses across India. Clear specs, clear pricing, clear
+                timelines.
+              </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="#quote"
-                className="inline-flex items-center justify-center rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-ivory transition hover:bg-navy-700"
-              >
-                Start an enquiry
-              </Link>
-              <Link
-                href="#products"
-                className="inline-flex items-center justify-center rounded-full border border-navy/20 bg-transparent px-7 py-3.5 text-sm font-semibold text-navy transition hover:border-navy/40 hover:bg-navy/5"
-              >
-                View products
-              </Link>
-            </div>
-          </div>
-
-          {/* Positioning strip */}
-          <div className="mt-20 grid grid-cols-2 gap-6 border-t border-navy/10 pt-10 sm:grid-cols-4">
-            {[
-              { label: "Focus", value: "B2B & Bulk" },
-              { label: "Coverage", value: "Pan-India" },
-              { label: "Payment", value: "50% Advance" },
-              { label: "Base", value: "Odisha" },
-            ].map((item) => (
-              <div key={item.label}>
-                <p className="text-xs font-medium uppercase tracking-wider text-navy/45">
-                  {item.label}
-                </p>
-                <p className="mt-1 font-display text-lg font-medium text-navy">
-                  {item.value}
-                </p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link
+                  href="#quote"
+                  className="inline-flex items-center justify-center rounded-full bg-navy px-6 py-3.5 text-sm font-semibold text-ivory transition hover:bg-navy-700"
+                >
+                  Start an enquiry
+                </Link>
+                <Link
+                  href="#products"
+                  className="inline-flex items-center justify-center rounded-full border border-navy/15 bg-transparent px-6 py-3.5 text-sm font-semibold text-navy transition hover:border-navy/30 hover:bg-navy/5"
+                >
+                  View products
+                </Link>
               </div>
-            ))}
+
+              {/* Mini trust row */}
+              <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-sm text-navy/55">
+                <span>
+                  <strong className="font-medium text-navy">B2B</strong> focus
+                </span>
+                <span>
+                  <strong className="font-medium text-navy">Pan-India</strong>{" "}
+                  supply
+                </span>
+                <span>
+                  <strong className="font-medium text-navy">50%</strong> advance
+                </span>
+              </div>
+            </div>
+
+            {/* 3D stage */}
+            <div className="relative lg:col-span-6 xl:col-span-7">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-xl lg:max-w-none">
+                <Hero3D />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -78,8 +84,8 @@ export default function HomePage() {
                 What we make
               </h2>
               <p className="mt-4 text-navy/65">
-                From product labels to die-cut promotional stickers — we handle
-                the materials, shapes and finishes your brand needs.
+                From product labels to die-cut promotional stickers — materials,
+                shapes and finishes your brand needs.
               </p>
             </div>
 
